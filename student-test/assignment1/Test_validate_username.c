@@ -18,5 +18,18 @@ void test_validate_my_username()
      * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
      * config file and my_username() functions are setup properly
      */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+    //TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+
+    // 1) Gọi hàm my_username() để lấy username được hardcode
+    const char *expected = my_username();
+
+    // 2) Gọi hàm malloc_username_from_conf_file() để lấy username đọc từ file /conf/username.txt
+    const char *actual = malloc_username_from_conf_file();
+
+    // 3) Kiểm tra 2 chuỗi có giống nhau hay không
+    TEST_ASSERT_EQUAL_STRING_MESSAGE(expected, actual, "Username in config file does not match hardcoded username");
+
+    // Giải phóng bộ nhớ cấp phát bởi malloc_username_from_conf_file()
+    free((void *)actual);
+    
 }
