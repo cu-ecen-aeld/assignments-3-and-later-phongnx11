@@ -14,7 +14,7 @@ writestr="$2"
 writedir=$(dirname "$writefile")
 mkdir -p "$writedir"
 if [ $? -ne 0 ]; then
-    echo "Error: cannot create directory $writedir"
+    echo "Error : cannot create directory $writedir"
     exit 1
 fi
 
